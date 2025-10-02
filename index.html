@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X Trader | Learn Trading & Investments</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav>
+      <h1 class="logo">X Trader</h1>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#charts">Charts</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h2>Welcome to <span>X Trader</span></h2>
+      <p>Master the art of trading & investment. Learn strategies, tips, and live trading insights.</p>
+      <a href="#courses" class="btn">Explore Courses</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <h2>About X Trader</h2>
+    <p>X Trader is led by experienced traders who provide real-world trading knowledge. From beginners to advanced traders, we help you build profitable trading skills.</p>
+  </section>
+
+  <!-- Courses Section -->
+  <section id="courses" class="courses">
+    <h2>Our Courses</h2>
+    <div class="courses-grid">
+      <div class="course-card"><div>
+        <h3>📈 Stock Market Basics</h3>
+        <p>Learn fundamental concepts of stock market trading and investments.</p>
+      </div></div>
+      <div class="course-card"><div>
+        <h3>💹 Technical Analysis</h3>
+        <p>Master charts, trends, and indicators to make better trading decisions.</p>
+      </div></div>
+      <div class="course-card"><div>
+        <h3>⚡ Live Trading</h3>
+        <p>Participate in live trading sessions and learn strategies from experts.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- Stock Charts Section -->
+  <section id="charts" class="charts">
+    <h2>Stock Trends</h2>
+    <canvas id="stockChart" width="400" height="200"></canvas>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <p>Have questions or want to join our courses? Reach out to us now!</p>
+    <a href="mailto:xtrader@example.com" class="btn">Send Email</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 X Trader [Prashant Pandey] | Learn & Grow with Trading</p>
+  </footer>
+
+  <!-- JavaScript for Scroll Reveal -->
+  <script>
+    const sections = document.querySelectorAll('section');
+    window.addEventListener('scroll', () => {
+      const triggerBottom = window.innerHeight / 5 * 4;
+      sections.forEach(section => {
+        const sectionTop = section.getBoundingClientRect().top;
+        if(sectionTop < triggerBottom) {
+          section.classList.add('active');
+        }
+      });
+    });
+  </script>
+
+  <!-- Chart.js Library -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Chart JS Script -->
+  <script>
+    const ctx = document.getElementById('stockChart').getContext('2d');
+    const stockChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+            datasets: [{
+                label: 'Stock Price ($)',
+                data: [120, 125, 123, 130, 128],
+                backgroundColor: 'rgba(0, 255, 153, 0.2)',
+                borderColor: '#00ff99',
+                borderWidth: 2,
+                fill: true,
+                tension: 0.3,
+                pointRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: true, labels: { color: '#e0e0e0' } },
+                tooltip: { mode: 'index', intersect: false }
+            },
+            scales: {
+                x: { ticks: { color: '#e0e0e0' }, grid: { color: 'rgba(224,224,224,0.1)' } },
+                y: { ticks: { color: '#e0e0e0' }, grid: { color: 'rgba(224,224,224,0.1)' } }
+            }
+        }
+    });
+  </script>
+</body>
+</html>
